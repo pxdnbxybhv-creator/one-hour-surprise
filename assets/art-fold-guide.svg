@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 244" role="img" aria-labelledby="title desc">
+<title id="title">一张纸折成八页：压折痕、剪中缝、推开、合书</title>
+<desc id="desc">纸面横放，四栏两行。只剪横中线中间两格；沿长中线合上，让图案在外，两端往里推成四个翼片，转到封面向外。</desc>
+<defs>
+ <marker id="arrow" orient="auto" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5"><path d="M1 1l6 3-6 3" fill="none" stroke="#9c573f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <style>.paper{fill:#faf4e5;stroke:#536968;stroke-width:2;stroke-linejoin:round}.fold{fill:none;stroke:#87938c;stroke-width:1.6;stroke-dasharray:3 4}.push{fill:none;stroke:#9c573f;stroke-width:2.2;marker-end:url(#arrow);stroke-linecap:round}.tag{fill:#9f5945}.num{font-family:system-ui,sans-serif;font-size:15px;font-weight:700;text-anchor:middle;fill:white}</style>
+</defs>
+<rect width="600" height="244" fill="#f2ebda" rx="12"/>
+<g transform="translate(9 12)">
+ <circle cx="12" cy="13" r="12" class="tag"/><text x="12" y="18" class="num">1</text>
+ <path d="M44 14l174-2 1 82-175 1z" class="paper"/>
+ <path d="M88 14v80m44-80v80m44-80v80M44 54h175" class="fold"/>
+ <path d="M196 21q17 11 11 24m-146 36q-13-8-12-15" class="push"/>
+</g>
+<g transform="translate(301 12)">
+ <circle cx="12" cy="13" r="12" class="tag"/><text x="12" y="18" class="num">2</text>
+ <path d="M44 14l174-2 1 82-175 1z" class="paper"/>
+ <path d="M88 14v80m44-80v80m44-80v80M44 54h175" class="fold"/>
+ <path d="M88 54h88" stroke="#aa5941" stroke-width="4.5"/>
+ <circle cx="88" cy="54" r="4" fill="#aa5941"/><circle cx="176" cy="54" r="4" fill="#aa5941"/>
+ <g transform="translate(127 47) rotate(-31)" stroke="#485e60" stroke-width="1.8" fill="none"><circle cx="-9" cy="-5" r="4"/><circle cx="-10" cy="5" r="4"/><path d="M-6-3L7 3l10 2M-6 3L8-4l9-2"/></g>
+</g>
+<g transform="translate(9 127)">
+ <circle cx="12" cy="13" r="12" class="tag"/><text x="12" y="18" class="num">3</text>
+ <path d="M52 39l41-3 36-26 44 26 42-6 0 44-41 6-40 19-39-18-43 0z" fill="#e0d5ba" stroke="#536968" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M53 39l41-4 39 27 40-27 42-6-1 46-41 5-39 19-40-17-42-1z" fill="#f9f1d9" stroke="#536968" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M94 36l0 45m39-19v36m40-63v45" class="fold"/>
+ <path d="M27 66l20-5m197-7-22 6" class="push"/>
+</g>
+<g transform="translate(301 127)">
+ <circle cx="12" cy="13" r="12" class="tag"/><text x="12" y="18" class="num">4</text>
+ <path d="M81 74l40-55 71 11-42 61z" fill="#b3b0a1" stroke="#536968" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M78 71l40-55 71 11-42 61z" class="paper"/>
+ <path d="M75 67l40-55 71 11-42 61z" fill="#a3b1a6" stroke="#536968" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M91 61l27-37 51 9-27 37z" fill="#698687"/>
+ <path d="M101 58l15-16 6 8 13-12 11 14-6 10z" fill="#d2aa79"/>
+ <path d="M192 68q12-16 4-33" class="push"/>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+/* Original six-place labels: lightly printed slips, not a field of map pins. */
+.world-atlas,.world-stage,.world-land,.world-air,.world-pins{position:absolute;inset:0;width:100%;height:100%}
+.world-atlas{overflow:hidden;isolation:isolate;touch-action:pan-y;background:#d4cd9d;color-scheme:light}
+.world-stage{transition:transform .39s cubic-bezier(.2,.66,.27,1);transform:translateZ(0)}
+.world-land,.world-air{display:block;object-fit:fill}
+.world-air,.world-pins{pointer-events:none}
+.world-map-pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:manipulation;min-height:44px;min-width:44px;display:grid;place-items:center;padding:0 3px;border:0;border-radius:20px;box-shadow:none;outline:none;background:none;color:#3d443c;-webkit-tap-highlight-color:transparent;cursor:pointer;line-height:1;font:600 12px/1.1 ui-serif,'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif}
+.world-map-pin .world-pin-paper{position:relative;display:inline-flex;white-space:nowrap;align-items:center;gap:4px;justify-content:center;min-width:26px;border:1px solid #a3997a99;background:#f6eed8ed;color:#414a3d;padding:3px 5px 3px;box-shadow:0 1px 0 #6e705b41,0 1px 2px #70634422;border-radius:2px 5px 3px 4px;transition:transform .15s,background .15s,box-shadow .15s}
+.world-map-pin .world-pin-paper i{display:inline-block;width:4px;height:4px;background:var(--pin-accent);transform:rotate(45deg);border-radius:.5px}
+.world-map-pin .world-pin-paper b{font:inherit;letter-spacing:.075em}
+.world-map-pin:focus-visible .world-pin-paper{outline:3px solid #263e4a;outline-offset:3px;box-shadow:0 0 0 3px #f9e4a1;z-index:2}
+.world-map-pin[aria-pressed=true] .world-pin-paper,.world-map-pin:hover .world-pin-paper{background:#fff7df;transform:translateY(-2px);box-shadow:0 2px 0 #6e705b50,0 3px 6px #59462e30}
+.world-map-pin[aria-pressed=true] .world-pin-paper{border-color:var(--pin-accent)}
+.world-map-pin:active .world-pin-paper{transform:translateY(1px)}
+.world-atlas[data-phase="3"] .world-pin-paper{background:#e9ddbbf0;border-color:#777e70;color:#36433e}
+@media(max-width:620px){.world-map-pin{font-size:11px}.world-map-pin .world-pin-paper{padding:3px 4px;gap:3px}}
+@media(prefers-reduced-motion:reduce){.world-stage,.world-map-pin .world-pin-paper{transition:none!important}}

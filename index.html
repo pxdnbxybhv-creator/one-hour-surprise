@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3ebdc">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="灯火之间 · 三日小镇手记">
+<meta property="og:description" content="回来住三天，吃顿街坊饭。六处街坊，十二次停步；也可以把一点时间留给自己。">
+<meta property="og:image" content="https://pxdnbxybhv-creator.github.io/one-hour-surprise/assets/art-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="雨后河岸的小镇，窗内亮着暖灯。灯火之间。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="在河边的小镇住三天。去六个地方走走，听听别人的故事，也给自己留一盏灯。一款没有排行榜的短篇叙事游戏。">
+<title>灯火之间 · 三日小镇手记</title>
+<link rel="apple-touch-icon" href="./assets/lantern-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<script defer src="./offline.js"></script>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" type="image/svg+xml" href="./assets/lantern-mark.svg">
+</head>
+<body>
+<a href="#main" class="skip">跳到游戏内容</a>
+<div id="app">
+  <header class="mast">
+    <div class="mast-inner">
+      <span class="mast-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14l-2 11H11zM7 10h18M9 24h14M12 9V7a4 4 0 0 1 8 0v2M16 13v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>灯火之间</span></span>
+      <span class="mast-meta">三日小镇手记</span>
+      <div class="mast-actions" id="mastActions"></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="cover" class="cover paper">
+      <picture class="cover-picture" aria-hidden="true"><source media="(max-width:650px)" srcset="./assets/art-cover-800.webp"><img src="./assets/art-cover.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture><p class="sr-only">雨后的河岸，暖窗倒映在水上。有人在窗边准备晚饭。</p>
+      <div class="cover-shade" aria-hidden="true"></div>
+      <div class="cover-folio" aria-hidden="true">小镇留宿 / 三日</div>
+      <div class="cover-copy">
+        <p class="overline"><i></i> 从河岸寄来的邀约</p>
+        <h1>灯火之间</h1>
+        <p class="subtitle">回来住三天，吃顿街坊饭。</p>
+        <p class="cover-description">桥边要拼一桌晚饭。有人搬桌，也有人正上晚班。<br>你有十二次停步，可以去搭把手，也可以留给自己。</p>
+        <div class="cover-start"><button id="startBtn" class="primary" data-action="start" disabled>摊开小镇地图 <span aria-hidden="true">→</span></button><button type="button" id="helpCover" disabled class="text-btn" data-action="help">怎么玩</button></div>
+        <p class="cover-foot" id="coverFoot">单人短篇 · 进度保存在这台设备</p>
+      </div>
+      <div class="cover-imprint" aria-hidden="true"><span>RIVER TOWN</span><b>3</b><span>DAYS</span></div>
+    </section>
+    <section id="game" class="game" aria-label="小镇地图与行程" hidden>
+      <div class="map-heading">
+        <div><p class="overline" id="folio"></p><h1 id="phaseTitle" tabindex="-1"></h1></div>
+        <div class="map-weather" id="weather"></div>
+      </div>
+      <div class="map-stage" id="mapStage">
+        <div id="world" aria-label="小镇插画地图"></div>
+        <p class="map-fallback" id="mapFallback" hidden>地图没能显示，仍可通过下方地点继续游玩。</p>
+      </div>
+      <div class="route-line" id="routeLine"><h2>想去哪儿？</h2><p id="mapHint">点地名去看看，没做选择就不花时间。</p><button type="button" id="whisper" class="whisper" hidden><span class="whisper-label">街坊捎话</span><span id="whisperText"></span><span class="whisper-go" id="whisperGo"></span></button></div>
+      <nav id="places" class="places" aria-label="六个地点"></nav>
+      <div class="fieldnotes">
+        <div class="weather-line"><span class="tiny-label">随身</span><span id="resources"></span></div>
+        <div class="time-line"><span class="tiny-label">今日</span><span class="turn-dots" id="turnDots"></span><span id="turnText"></span></div>
+        <button class="rest-btn" data-action="rest" type="button">坐一会儿</button>
+      </div>
+      <div class="game-colophon"><span id="saveStatus"></span><span>灯火之间 / 三日小镇手记</span></div>
+    </section>
+  </main>
+  <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle"><div id="sheetInner"></div></dialog>
+  <div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">这本手记需要 JavaScript 才能翻页。请在浏览器设置中启用后刷新。</p></noscript>
+</div>
+<script type="module">
+import("./app.js").catch(() => {
+  const button=document.getElementById("startBtn");
+  button.textContent="重新载入"; button.disabled=false;
+  button.addEventListener("click",()=>location.reload(),{once:true});
+  document.getElementById("coverFoot").textContent="手记没能完整载入。网络恢复后，可以再试一次。";
+});
+</script>
+</body></html>

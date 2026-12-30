@@ -1,0 +1,19 @@
+{
+  "name": "between-the-lights",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A three-day, offline-friendly town told in twelve small decisions.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/engine.unit.test.mjs tests/engine.story.test.mjs tests/engine.share.test.mjs",
+    "test:routes": "node tests/qa-routes.mjs 420",
+    "test:reachability": "node --max-old-space-size=1024 tests/engine.reachability.mjs --strict",
+    "test:forks": "node tests/engine.counterfactual.mjs --full",
+    "test:storage": "node tests/engine.storage-browser.cjs",
+    "test:letters": "node tests/engine.postoffice-browser.cjs",
+    "test:letter-offline": "node tests/engine.letter-offline.cjs"
+  }
+}
